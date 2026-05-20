@@ -48,14 +48,6 @@ pipeline {
             }
         }
 
-        stage('Docker Push') {
-            steps {
-                echo 'Pushing image to Docker Hub...'
-                sh "docker push ${DOCKER_IMAGE}:${DOCKER_TAG}"
-                sh "docker push ${DOCKER_IMAGE}:latest"
-            }
-        }
-
         stage('Deploy') {
             steps {
                 echo 'Deployment complete!'
