@@ -1,33 +1,40 @@
-const express = require('express');
-const app = express();
-const PORT = 3000;
+const express = require('express')
+const mongoose = require('mongoose')
+const cors = require('cors')
 
-app.use(express.json());
+const app = express()
+const PORT = 5000
 
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  next();
-});
+app.use(cors())
+app.use(express.json())
 
-let todos = [
-  { id: 1, task: "Learn Docker" },
-  { id: 2, task: "Learn Kubernetes" }
-];
+mongoose.connect('mongodb://mongodb-service:27017/todos')
+
+const todoSchema = new mongoose.Schema({
+  task: String,
+})
+
+const Todo = mongoose.model('Todo', todoSchema)
 
 app.get('/', (req, res) => {
-  res.json({ message: "DevOps Todo API is running!" });
-});
+  res.json({ message: 'DevOps Todo API is running!' })
+})
 
-app.get('/todos', (req, res) => {
-  res.json(todos);
-});
+app.get('/todos', async (req, res) => {
+  const todos = await Todo.find()
+  res.json(todos)
+})
 
-app.post('/todos', (req, res) => {
-  const todo = { id: todos.length + 1, task: req.body.task };
-  todos.push(todo);
-  res.json(todo);
-});
+app.post('/todos', async (req, res) => {
+  const todo = new Todo({
+    task: req.body.task,
+  })
+
+  await todo.save()
+
+  res.json(todo)
+})
 
 app.listen(PORT, () => {
-  console.log(`Backend running on port ${PORT}`);
-});
+  console.log(`Backend running on port ${PORT}`)
+})

@@ -1,38 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>DevOps Todo App</title>
-  <style>
-    body { font-family: Arial; max-width: 600px; margin: 50px auto; background: #f0f0f0; }
-    h1 { color: #333; }
-    input { padding: 10px; width: 70%; font-size: 16px; }
-    button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
-    li { background: white; padding: 10px; margin: 5px 0; border-radius: 4px; }
-  </style>
-</head>
-<body>
-  <h1>📝 DevOps Todo App</h1>
-  <input id="taskInput" placeholder="Enter a task..." />
-  <button onclick="addTodo()">Add</button>
-  <ul id="todoList"></ul>
-  <script>
-    const API = 'http://localhost:3000';
-    async function loadTodos() {
-      const res = await fetch(`${API}/todos`);
-      const todos = await res.json();
-      document.getElementById('todoList').innerHTML =
-        todos.map(t => `<li>${t.task}</li>`).join('');
-    }
-    async function addTodo() {
-      const task = document.getElementById('taskInput').value;
-      await fetch(`${API}/todos`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ task })
-      });
-      loadTodos();
-    }
-    loadTodos();
-  </script>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
