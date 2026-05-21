@@ -36,7 +36,7 @@ pipeline {
         stage('Security Scan') {
             steps {
                 echo 'Running Trivy security scan...'
-                bat 'trivy fs --exit-code 0 --severity HIGH,CRITICAL app/backend || true'
+                bat 'trivy fs --exit-code 0 --severity HIGH,CRITICAL app/backend'
             }
         }
 
