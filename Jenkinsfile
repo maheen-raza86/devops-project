@@ -36,7 +36,7 @@ pipeline {
         stage('Security Scan') {
             steps {
                 echo 'Running Trivy security scan...'
-                bat 'trivy fs --exit-code 0 --severity HIGH,CRITICAL app/backend'
+                bat '"C:\\Users\\Dell\\AppData\\Local\\Microsoft\\WinGet\\Links\\trivy.exe" fs --exit-code 0 --severity HIGH,CRITICAL app/backend'
             }
         }
 
