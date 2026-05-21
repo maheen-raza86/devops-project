@@ -19,7 +19,7 @@ pipeline {
             steps {
                 echo 'Installing Node.js dependencies...'
                 dir('app/backend') {
-                    sh 'npm install'
+                    bat 'npm install'
                 }
             }
         }
@@ -28,7 +28,7 @@ pipeline {
             steps {
                 echo 'Running tests...'
                 dir('app/backend') {
-                    sh 'npm test'
+                    bat 'npm test'
                 }
             }
         }
@@ -36,24 +36,24 @@ pipeline {
         stage('Security Scan') {
             steps {
                 echo 'Running Trivy security scan...'
-                sh 'trivy fs --exit-code 0 --severity HIGH,CRITICAL app/backend || true'
+                bat 'trivy fs --exit-code 0 --severity HIGH,CRITICAL app/backend || true'
             }
         }
 
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image...'
-                sh "docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} app/backend/"
-                sh "docker tag ${DOCKER_IMAGE}:${DOCKER_TAG} ${DOCKER_IMAGE}:latest"
+                bat "docker build -t ${DOCKER_IMAGE}:${DOCKER_TAG} app/backend/"
+                bat "docker tag ${DOCKER_IMAGE}:${DOCKER_TAG} ${DOCKER_IMAGE}:latest"
             }
         }
 
         stage('Deploy') {
             steps {
                 echo 'Deployment complete!'
-                sh "docker stop todo-app || true"
-                sh "docker rm todo-app || true"
-                sh "docker run -d -p 3001:3000 --name todo-app ${DOCKER_IMAGE}:latest"
+                bat "docker stop todo-app || true"
+                bat "docker rm todo-app || true"
+                bat "docker run -d -p 3001:3000 --name todo-app ${DOCKER_IMAGE}:latest"
             }
         }
     }
